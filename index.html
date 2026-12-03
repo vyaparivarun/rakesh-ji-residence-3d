@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rakesh Ji Residence · 3D</title>
+<meta name="description" content="Interactive 3D model of the G+2 residence for Rakesh Ji, Bheta (Loni): outside views, floor plans, walk inside, electrical and plumbing layouts, specifications.">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4f8a'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="loading"><div class="spin"></div><p>Preparing the 3D model…</p></div>
+<canvas id="c" aria-label="3D model of the house"></canvas>
+
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b4f8a"/><path d="M7 16 16 8l9 8v9H7z" fill="#fff"/><path d="M13 25v-6h6v6" fill="#0b4f8a"/></svg>
+    <div><b>Rakesh Ji Residence</b><span>Bheta, Loni · 15′×30′ · G+2</span></div></div>
+  <button id="help" class="round" aria-label="How to use this app">?</button>
+</header>
+
+<div id="cap" role="status"><span id="capS" class="sheet">A-001</span><div><b id="capT">3D view</b><span id="capD"></span></div></div>
+<div id="north" hidden aria-label="North points left"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1d2228" stroke-width="2"/><path d="M6 30 40 20v20z" fill="#1d2228"/><text x="49" y="35" font-size="15" font-weight="800" font-family="Figtree,sans-serif">N</text></svg></div>
+<div id="legend" hidden></div>
+<div id="tblock" hidden>
+  <div><span>Project</span>Residence for Rakesh Ji</div>
+  <div><span>Site</span>Bheta, Loni</div>
+  <div><span>Drawing</span><em id="tbDrw"></em></div>
+  <div class="row2"><div><span>Sheet</span><em id="tbSh"></em></div><div><span>Scale</span>NTS</div><div><span>Date</span>Dec 2026</div></div>
+</div>
+
+<div class="dock">
+  <nav id="sub" class="chips" aria-label="Options"></nav>
+  <nav id="tabs" aria-label="Main">
+    <button data-tab="outside"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Outside</button>
+    <button data-tab="floors"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>Floors</button>
+    <button data-tab="inside"><svg viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 4l4 2v15M11 12h1"/></svg>Walk inside</button>
+    <button data-tab="services"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>Services</button>
+    <button data-tab="details"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg>Details</button>
+  </nav>
+</div>
+
+<aside id="details" hidden tabindex="-1" aria-label="Project details">
+  <div class="dhead"><h1>What you are getting</h1><button id="detClose" class="round" aria-label="Close details">✕</button></div>
+  <nav id="detNav" class="chips scroll"></nav>
+  <div id="detBody"></div>
+</aside>
+
+<div id="helpdlg" hidden role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="card">
+    <h2 id="hT">Your new home, in 3D</h2>
+    <ol class="steps">
+      <li><b>Pick a tab at the bottom.</b> Outside, Floors, Walk inside, Services or Details.</li>
+      <li><b>Move with your finger.</b> Drag to turn, pinch to zoom, two fingers to slide.</li>
+      <li><b>Tap Details</b> for room sizes, doors, wiring, plumbing and materials.</li>
+    </ol>
+    <button id="helpOk" class="primary">Start exploring</button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/text.js"></script>
+<script>
+(function boot(){
+  let done = false;
+  const go = () => {
+    if (done) return; done = true;
+    const s = ['js/build.js','js/mep.js','js/annot.js','js/details.js','js/app.js'];
+    (function next(i){ if(i>=s.length){ document.getElementById('loading').remove(); return; }
+      const e=document.createElement('script'); e.src=s[i]; e.onload=()=>next(i+1);
+      e.onerror=()=>{document.querySelector('#loading p').textContent='Could not load '+s[i]+'. Please refresh.'}; document.body.appendChild(e); })(0);
+  };
+  const t = setTimeout(go, 2500);
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 20px Figtree'),document.fonts.load('600 20px Figtree')]) : Promise.resolve()).then(()=>{clearTimeout(t);go();},()=>{clearTimeout(t);go();});
+})();
+</script>
+</body>
+</html>

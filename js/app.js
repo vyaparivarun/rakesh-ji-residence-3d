@@ -47,6 +47,7 @@
   const LVN = H.levels;
   const VIEWS = {
     iso: { cam: 'p', pos: [58, 46, 74], tg: [7.5, 14, 15], sheet: 'A-001', t: '3D view', d: 'Drag to turn the house, pinch or scroll to zoom. Tap "Spin" to see it from every side.' },
+    entrance: { cam: 'p', pos: [17.5, 6.2, 43], tg: [10.4, 5.2, 28.5], fov: 48, sheet: 'A-003', t: 'Main entrance', d: 'Stone-clad gate pillars with lamps, MS double gate, steps from the road, porch and the teak main door with safety grill.' },
     street: { cam: 'p', pos: [2, 5.6, 54], tg: [9, 15, 20], fov: 62, sheet: 'A-002', t: 'Street view from the road', d: 'What you see standing on the road at eye level (5′-6″).' },
     front: { cam: 'o', pos: [7.5, 18, 300], tg: [7.5, 18, 15], w: 34, h: 54, sheet: 'A-201', t: 'Front elevation · road side (west)', d: 'The face of the house seen straight on from the road.' },
     left: { cam: 'o', pos: [-300, 18, 15], tg: [7.5, 18, 15], w: 44, h: 54, sheet: 'A-202', t: 'Left elevation · other plot side (north)', d: 'This wall is shared with the neighbour, so it has no windows.' },
@@ -71,7 +72,7 @@
 
   function sub() {
     const b = (key, label, on, extra = '') => `<button data-k="${key}" aria-pressed="${on}" ${extra}>${label}</button>`;
-    if (st.tab === 'outside') return Object.entries({ iso: '3D', street: 'Street view', front: 'Front', left: 'Left', right: 'Right', rear: 'Rear', top: 'Top', section: 'Section' })
+    if (st.tab === 'outside') return Object.entries({ iso: '3D', entrance: 'Entrance', street: 'Street view', front: 'Front', left: 'Left', right: 'Right', rear: 'Rear', top: 'Top', section: 'Section' })
       .map(([k, l]) => b('view:' + k, l, st.view === k)).join('') + `<span class="sep"></span>` + b('spin', 'Spin 360°', st.spin, st.view !== 'iso' ? 'disabled' : '');
     if (st.tab === 'floors') return LVN.map((l, i) => b('lv:' + i, l.short === 'Terrace' ? 'Terrace' : l.name, st.lv === i)).join('') + `<span class="sep"></span>` + b('fmode:plan', 'Plan', st.fmode === 'plan') + b('fmode:3d', '3D', st.fmode === '3d');
     if (st.tab === 'inside') return LVN.slice(0, 3).map((l, i) => b('ilv:' + i, l.short, st.ilv === i)).join('') + `<span class="sep"></span>` +
@@ -107,7 +108,7 @@
       const V = VIEWS[st.view];
       useCam(V.cam, V.pos, V.tg, V);
       ortho = V.cam !== 'p'; north = V.cam === 't';
-      H.nbrs.visible = st.view === 'iso' || st.view === 'street';
+      H.nbrs.visible = st.view === 'iso' || st.view === 'street' || st.view === 'entrance';
       if (st.view === 'section') { setClip(true); }
       if (['front', 'left', 'right', 'rear', 'section'].includes(st.view)) { H.levelMarks.visible = true; H.placeLevelLabels(st.view); }
       ctlP.autoRotate = st.view === 'iso' && st.spin; ctlP.autoRotateSpeed = 1.6;

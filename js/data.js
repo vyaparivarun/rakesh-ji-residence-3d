@@ -46,7 +46,7 @@ H.rooms = [
   ['Kitchen', '5′-7″ × 9′-8″', 'Vitrified tiles, granite counter', 'L-shaped platform, sink under window, chimney, open arch to dining'],
   ['Stairs (dog-leg)', '5′-6″ × 11′-0″', 'Granite treads and risers', '20 risers of 6″ per floor, MS handrail'],
   ['Balcony (L-shaped)', '3′-0″ wide', 'Anti-skid tiles', 'Wraps road side and gali side, MS railing 3′-6″ high'],
-  ['Ground floor porch', '3′-0″ wide', 'Kota / paver stone', 'Gate from road, meter board, sump below']
+  ['Ground floor porch', '3′-0″ wide', 'Kota / paver stone', 'Main gate and 3 steps from road, main door, meter board, sump below, gali-side wall with grill']
 ];
 
 H.doors = [
@@ -55,10 +55,10 @@ H.doors = [
   ['D3', 'Toilet door', '2′-3″ × 7′-0″', 'WPC frame and shutter (waterproof)'],
   ['SD1', 'Sliding door, dining → road balcony', '4′-2″ × 7′-2″', 'Aluminium / uPVC with toughened glass'],
   ['SD2', 'Sliding door, dining → gali balcony', '3′-5″ × 7′-2″', 'Aluminium / uPVC with toughened glass'],
-  ['MD', 'Main door, ground floor porch', '3′-5″ × 7′-2″', 'Solid wood, safety grill'],
+  ['MD', 'Main door, ground floor porch', '3′-5″ × 7′-7″', 'Teak frame (chaukhat) and panelled teak shutter with brass trims, MS safety grill door in front, stone cladding surround, marble threshold'],
   ['A1', 'Open arch, kitchen ↔ dining', '2′-6″ × 7′-0″', 'Plastered opening, no shutter'],
   ['TD', 'Terrace door (stair cabin)', '2′-6″ × 7′-0″', 'MS steel door'],
-  ['G1', 'Boundary gate', '4′-6″ × 4′-6″', 'MS gate, powder coated']
+  ['G1', 'Main gate (road)', '6′-8″ × 5′-6″, double leaf', 'MS frame and sheet, wood-finish slats, brass finials, powder coated charcoal; stone-clad pillars with lamps and nameplate']
 ];
 H.windows = [
   ['W1', 'Bedroom, gali side', '2′-5″ × 4′-0″', 'Sill 3′-0″', 'Aluminium sliding, MS grill, chajja'],
@@ -82,7 +82,7 @@ H.electrical = {
     ['Distribution board', '1', '8-way MCB DB with 40 A RCCB, on dining wall near entry']
   ],
   common: [
-    ['Electricity meter + main switch', 'Ground floor porch, front wall, 5′ height'],
+    ['Electricity meter + main switch', 'Ground floor porch, on kitchen side wall, 5′ height'],
     ['Earthing', '2 earth pits (GF porch and gali side), 8 SWG copper'],
     ['Door bell', 'Each flat entry door and the gate'],
     ['Stair and terrace lights', 'One per landing, one on stair cabin'],

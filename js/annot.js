@@ -79,7 +79,7 @@
   LVLS.forEach(([n, y, v]) => {
     const pts = [[-1.5, -1.5], [16.8, -1.5], [16.8, 31.8], [-1.5, 31.8], [-1.5, -1.5]].map(([x, z]) => new T.Vector3(x, y, z));
     const ln = new T.Line(new T.BufferGeometry().setFromPoints(pts), dashM); ln.computeLineDistances(); marks.add(ln);
-    const sp = H.sprite([{ t: '▽ ' + v, color: '#0b4f8a' }, { t: n }], 0, y + 1.3, 0, 6.4, { w: 460, h: 150, bg: 'rgba(255,255,255,.9)', border: 'none' });
+    const sp = H.sprite([{ t: '▽ ' + v, color: '#0b4f8a' }, { t: n }], 0, y === 0 ? -1.6 : y + 1.3, 0, 6.4, { w: 460, h: 150, bg: 'rgba(255,255,255,.9)', border: 'none' });
     marks.add(sp); sprites.push(sp);
   });
   H.placeLevelLabels = function (view) {

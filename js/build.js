@@ -14,7 +14,9 @@
     rail: M('#2b2f35', { metalness: .6, roughness: .4 }), white: M('#ffffff', { roughness: .3 }), fab: M('#cfc7ba'),
     sofa: M('#5d6c7a'), granite: M('#2a2a2c', { roughness: .3 }), steel: M('#b8bec4', { metalness: .7, roughness: .3 }),
     tank: M('#22272b'), pot: M('#a5583a'), leaf: M('#4f7d3a'), rug: M('#a8644a'), tv: M('#111111', { roughness: .2 }),
-    lamp: M('#fff6d8', { emissive: '#ffe9a8', emissiveIntensity: .9 }), dark: M('#3b3f45'), curtain: M('#c7a46a')
+    lamp: M('#fff6d8', { emissive: '#ffe9a8', emissiveIntensity: .9 }), dark: M('#3b3f45'), curtain: M('#c7a46a'),
+    stone: M('#6f6963', { roughness: .95 }), teak: M('#5e3519', { roughness: .55 }), sheet: M('#25282c', { metalness: .5, roughness: .45 }),
+    gold: M('#c9a24a', { metalness: .8, roughness: .35 }), slat: M('#9c6a3c', { roughness: .6 }), marble: M('#f1eee8', { roughness: .25 })
   };
   H.siteMat = {
     road: M('#4a4d52', { roughness: 1 }), gali: M('#a9a49b', { roughness: 1 }), ground: M('#c7bfa8', { roughness: 1 }),
@@ -94,7 +96,8 @@
   const bld = H.bld = new T.Group(); S.add(bld);
   const base = new T.Group(); bld.add(base); H.base = base;
   box(base, 0, 0, 0, 15.3, PL, 30.3, mat.plinth);
-  box(base, 8, 0, 30.3, 12.5, .75, 31.3, mat.plinth);
+  // entrance steps from road (3 risers of 6")
+  box(base, 7.6, 0, 30.3, 14.25, 1.0, 30.95, mat.stair); box(base, 7.6, 0, 30.95, 14.25, .5, 31.6, mat.stair);
   H.levels.forEach(l => l.g = null);
   const LV = H.lv = [];
 
@@ -161,9 +164,64 @@
     lamp(g, 3.6, y + WH, 24.6); sb(g, 5.75, 23, 5.8, 23.5, y);
     // balcony / porch
     if (!gf) { plant(g, 14.2, y, 28.8, .8); plant(g, 8, y, 29, .6); lamp(g, 13.7, y + WH, 28.8, .35); box(g, 7.2, y, 28.4, 8.6, y + 1.5, 29.6, mat.woodL); }
-    else { plant(g, 13.9, y, 22.5, .8); lamp(g, 10, y + WH, 28.9, .35); box(g, 11.2, y + 4, 27.95, 12.3, y + 6, 28.25, mat.dark); }
+    else { plant(g, 13.9, y, 22.5, .8); lamp(g, 10, y + WH, 28.9, .35); box(g, 6.55, y + 4, 27.95, 6.85, y + 6, 29.1, mat.dark); }
     // AC outdoor units on gali wall
     box(g, 15.05, y + .4, 4.3, 16.15, y + 2.4, 6.4, mat.white); box(g, 15.05, y + .4, 19.0, 16.15, y + 2.4, 20.9, mat.white);
+  }
+  /* Indian-style entrance: stone-clad pillars with lamps, double-leaf MS gate, teak main door with safety grill */
+  function pillar(g, x1, x2, y) {
+    box(g, x1, y, 29.25, x2, y + 6.2, 30.3, mat.stone);
+    box(g, x1 - .12, y + 6.2, 29.13, x2 + .12, y + 6.5, 30.42, mat.marble);
+    box(g, x1 + .22, y + 6.5, 29.47, x2 - .22, y + 6.62, 30.08, mat.sheet);
+    box(g, x1 + .3, y + 6.62, 29.55, x2 - .3, y + 7.3, 30.0, mat.lamp);
+    box(g, x1 + .22, y + 7.3, 29.47, x2 - .22, y + 7.42, 30.08, mat.sheet);
+    for (let h = 1.2; h < 6.1; h += .9) box(g, x1 - .02, y + h, 29.23, x2 + .02, y + h + .05, 30.32, mat.sheet);   // stone joints
+  }
+  function leaf(g, xa, xb, y, handleAt) {
+    const z1 = 29.68, z2 = 29.86, F = (a, b, c, d) => box(g, a, b, z1, c, d, z2, mat.sheet);
+    F(xa, y + .15, xa + .15, y + 5.6); F(xb - .15, y + .15, xb, y + 5.6);
+    [.15, 2.2, 4.4, 5.45].forEach(h => F(xa, y + h, xb, y + h + .15));
+    box(g, xa + .15, y + .3, z1 + .05, xb - .15, y + 2.2, z2 - .05, mat.sheet);   // solid lower sheet
+    box(g, xa + .3, y + .5, z2 - .03, xb - .3, y + 2.0, z2, mat.slat);             // wood-finish inlay panel
+    for (let h = y + 2.5; h < y + 4.35; h += .3) box(g, xa + .15, h, z1 + .02, xb - .15, h + .18, z2 - .02, mat.slat);
+    for (let x = xa + .4; x < xb - .25; x += .36) {
+      box(g, x, y + 4.55, z1 + .05, x + .06, y + 5.45, z2 - .05, mat.sheet);
+      const b = new T.Mesh(new T.SphereGeometry(.08, 10, 8), mat.gold); b.position.set(x + .03, y + 5.72, (z1 + z2) / 2); g.add(b);
+    }
+    box(g, handleAt - .05, y + 2.9, z2, handleAt + .05, y + 3.9, z2 + .12, mat.gold);
+  }
+  function entrance(g, y) {
+    pillar(g, 6.55, 7.6, y); pillar(g, 14.25, 15.3, y);
+    leaf(g, 7.62, 10.9, y, 10.75); leaf(g, 10.95, 14.23, y, 11.1);
+    box(g, 7.6, y - .04, 29.7, 14.25, y + .03, 29.84, mat.rail);                    // gate track
+    // nameplate on right pillar
+    const np = new T.Mesh(new T.PlaneGeometry(.9, .45), new T.MeshBasicMaterial({ map: H.canvasText([{ t: 'RAKESH JI', size: 70, color: '#c9a24a' }], { w: 400, h: 200, bg: '#1d1f22', border: '#c9a24a', round: 10 }) }));
+    np.position.set(14.775, y + 4.6, 30.31); g.add(np);
+    // gali-side boundary: 3' wall + grill to 5'-6"
+    box(g, 14.6, y, 21, 15.3, y + 3, 29.25, mat.ext); box(g, 14.5, y + 3, 20.9, 15.4, y + 3.18, 29.25, mat.marble);
+    for (let z = 21.3; z < 29.2; z += .4) box(g, 14.92, y + 3.18, z, 14.99, y + 5.5, z + .07, mat.rail);
+    box(g, 14.88, y + 5.4, 21, 15.03, y + 5.55, 29.25, mat.rail);
+    // stone cladding around main door
+    box(g, 6.55, y, 27.95, 7.45, y + WH, 28.05, mat.stone); box(g, 11.55, y, 27.95, 12.55, y + WH, 28.05, mat.stone);
+    box(g, 7.45, y + 7.95, 27.95, 11.55, y + WH, 28.05, mat.stone);
+    for (let h = 1; h < WH; h += .9) { box(g, 6.55, y + h, 28.05, 7.45, y + h + .05, 28.08, mat.sheet); box(g, 11.55, y + h, 28.05, 12.55, y + h + .05, 28.08, mat.sheet); }
+    // teak frame (chaukhat) and door leaf with brass details
+    box(g, 7.45, y, 27.1, 7.8, y + 7.95, 28.15, mat.teak); box(g, 11.2, y, 27.1, 11.55, y + 7.95, 28.15, mat.teak);
+    box(g, 7.45, y + 7.6, 27.1, 11.55, y + 7.95, 28.15, mat.teak);
+    box(g, 7.8, y, 27.48, 11.2, y + 7.6, 27.62, mat.teak);
+    [1.4, 3.9, 6.3].forEach(h => box(g, 8.1, y + h, 27.62, 10.9, y + h + .09, 27.66, mat.gold));
+    box(g, 9.45, y + .6, 27.62, 9.55, y + 7.1, 27.66, mat.slat);
+    box(g, 10.75, y + 3.3, 27.62, 10.85, y + 4.3, 27.74, mat.gold);
+    box(g, 7.8, y, 27.95, 11.2, y + .08, 28.7, mat.marble);                         // marble threshold
+    // MS safety grill door in front
+    const gz1 = 28.05, gz2 = 28.13, G = (a, b, c, d, m = mat.sheet) => box(g, a, b, gz1, c, d, gz2, m);
+    G(7.8, y + .05, 7.92, y + 7.55); G(11.08, y + .05, 11.2, y + 7.55); G(7.8, y + 7.43, 11.2, y + 7.55); G(7.8, y + .05, 11.2, y + .17);
+    [1.3, 2.8, 5.0, 6.3].forEach(h => G(7.8, y + h, 11.2, y + h + .08));
+    for (let x = 8.2; x < 11.0; x += .42) G(x, y + .17, x + .05, y + 7.43);
+    [8.35, 9.1, 9.85, 10.6].forEach(x => { const d = new T.Mesh(new T.BoxGeometry(.45, .45, .06), mat.gold); d.position.set(x, y + 3.9, (gz1 + gz2) / 2); d.rotation.z = Math.PI / 4; g.add(d); });
+    // wall light and door bell
+    box(g, 11.85, y + 6.6, 28.05, 12.25, y + 7.4, 28.3, mat.lamp); box(g, 11.8, y + 7.4, 28.05, 12.3, y + 7.5, 28.35, mat.sheet);
+    box(g, 11.8, y + 4.1, 28.05, 11.98, y + 4.4, 28.1, mat.white);
   }
   function floorFinish(g, y) {
     box(g, .75, y - .02, .75, 14.25, y + .01, 29.25, mat.floor);
@@ -184,7 +242,7 @@
     wall(g, i, 'z', 0, 21, 14.25, 15, y, h, [{ a: 1.3, b: 3.7, s: 3, t: 7, k: 'win', ch: 1, tag: 'W1' }, { a: 6.8, b: 8.6, s: 5.5, t: 7, k: 'win', tag: 'V1' }, { a: 12.4, b: 18.6, s: 3, t: 7, k: 'win', ch: 1, tag: 'W3' }]);
     wall(g, i, 'x', 11.8, 15, 20.25, 21, y, h);
     wall(g, i, 'z', 21, 27.95, 11.8, 12.55, y, h, [{ a: 22.4, b: 25.8, s: 0, t: 7.2, k: gf ? 'grill' : 'glass', tag: gf ? null : 'SD2' }]);
-    wall(g, i, 'x', 6.55, 12.55, 27.2, 27.95, y, h, [gf ? { a: 7.6, b: 11, s: 0, t: 7.2, k: 'shut', tag: 'MD' } : { a: 7, b: 11.2, s: 0, t: 7.2, k: 'glass', tag: 'SD1' }]);
+    wall(g, i, 'x', 6.55, 12.55, 27.2, 27.95, y, h, [gf ? { a: 7.8, b: 11.2, s: 0, t: 7.6, tag: 'MD' } : { a: 7, b: 11.2, s: 0, t: 7.2, k: 'glass', tag: 'SD1' }]);
     wall(g, i, 'x', 0, 6.55, 29.25, 30.3, y, h, [{ a: 1.7, b: 4.7, s: 3.5, t: 6.8, k: 'win', ch: 1, tag: 'W4', tside: -1.6 }], mat.clad);
     wall(g, i, 'z', 20.5, 29.25, 5.8, 6.55, y, h, [{ a: 23.8, b: 26.3, s: 0, t: 7, tag: 'A1' }]);
     wall(g, i, 'x', .75, 14.25, 10.3, 10.7, y, h, [{ a: 7, b: 9.8, s: 0, t: 7, k: 'door', sw: -1, tag: 'D2', tside: 2 }, { a: 10.7, b: 12.9, s: 0, t: 7, k: 'door', sw: -1, tag: 'D3', tside: 2 }], mat.intw);
@@ -195,11 +253,8 @@
     stairs(g, y);
     interiors(g, y, gf);
     if (gf) {
-      wall(g, null, 'x', 6.55, 15.3, 29.6, 30.3, y, 3.5, [{ a: 8, b: 12.5, s: 0, t: 3.5 }]);
-      wall(g, null, 'z', 21, 30.3, 14.6, 15.3, y, 3.5);
-      for (let x = 8.1; x < 12.5; x += .35) box(g, x, y, 29.9, x + .08, y + 4.5, 30, mat.rail);
-      box(g, 8, y + 4.3, 29.88, 12.5, y + 4.5, 30.02, mat.rail); box(g, 8, y + .3, 29.88, 12.5, y + .45, 30.02, mat.rail);
-      H.tags.push({ lv: 0, tag: 'G1', x: 10.25, z: 31.3 });
+      entrance(g, y);
+      H.tags.push({ lv: 0, tag: 'G1', x: 10.9, z: 31.4 });
       box(g, 9.4, y - .02, 28.3, 12.1, y + .04, 29.5, mat.dark);                // sump cover
     } else railings(g, y);
     slabWithHole(ceil, y + WH, i === 2 ? mat.terrace : mat.slab);
